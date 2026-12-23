@@ -17,7 +17,7 @@ msgid "Search"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Dot; they install, update and go away here. Dot itself updates in Settings."
+msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Orbital OS; they install, update and go away here. Orbital OS itself updates in Settings."
 msgstr ""
 
 #: src/storewindow.cpp dot-store.desktop
@@ -25,7 +25,7 @@ msgid "Store"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "This needs a newer system first. Update Dot in Settings > Software Update, then come back."
+msgid "This needs a newer system first. Update Orbital OS in Settings > Software Update, then come back."
 msgstr ""
 
 #: src/storewindow.cpp
@@ -73,7 +73,7 @@ msgid "Results"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "No application matches. Only applications Dot has chosen are in the store."
+msgid "No application matches. Only applications Orbital OS has chosen are in the store."
 msgstr ""
 
 #: src/storewindow.cpp
@@ -85,7 +85,7 @@ msgid "This application is no longer in the catalogue."
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "Chosen by Dot"
+msgid "Chosen by Orbital OS"
 msgstr ""
 
 #: src/storewindow.cpp
@@ -101,7 +101,7 @@ msgid "Check Now"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "Updates of the applications installed from the store. Dot itself updates in Settings > Software Update."
+msgid "Updates of the applications installed from the store. Orbital OS itself updates in Settings > Software Update."
 msgstr ""
 
 #: src/storewindow.cpp
@@ -153,7 +153,7 @@ msgid "Manage in Store"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "Part of Dot. It updates with the system in Settings > Software Update."
+msgid "Part of Orbital OS. It updates with the system in Settings > Software Update."
 msgstr ""
 
 #: src/storewindow.cpp
@@ -169,7 +169,7 @@ msgid "Source"
 msgstr ""
 
 #: src/storewindow.cpp
-msgid "Its developer, signed and checked by Dot"
+msgid "Its developer, signed and checked by Orbital OS"
 msgstr ""
 
 #: src/storewindow.cpp

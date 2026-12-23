@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Dot
+// SPDX-FileCopyrightText: 2026 Orbital OS
 // SPDX-License-Identifier: BSD-3-Clause
 
 #pragma once
@@ -27,8 +27,8 @@ namespace store {
 class AppIcon;
 class PressableRow;
 
-// The Dot Store (ADR 0010): the catalogue Dot curates, and the applications installed
-// from it, which install, update and go away here. Dot itself updates in Settings.
+// The Orbital OS Store (ADR 0010): the catalogue Orbital OS curates, and the applications installed
+// from it, which install, update and go away here. Orbital OS itself updates in Settings.
 class StoreWindow
 {
 public:

@@ -1,16 +1,16 @@
-# Dot Store
+# Orbital OS Store
 
-The store of the Dot desktop (ADR 0010 of the Dot documents): the applications Dot has
+The store of the Orbital OS desktop (ADR 0010 of the Orbital OS documents): the applications Orbital OS has
 chosen, installed, updated and removed one at a time, apart from the system, which updates
 in Settings > Software Update.
 
 - The catalogue comes from [dot-linux-apps/store](https://github.com/dot-linux-apps/store)
   (`catalog.json` and icons of its `catalog` release), cached in `~/.cache/dot-store`.
-- Applications are pacman packages from Arch Linux and from Dot's `dot-apps` repository
+- Applications are pacman packages from Arch Linux and from Orbital OS's `dot-apps` repository
   ([dot-linux-apps/packages](https://github.com/dot-linux-apps/packages)).
 - Installing, updating and removing go through `dot-update` (its `store-*` commands, with
   polkit); an update that needs a newer system waits for Software Update.
-- No account, no server of Dot's own.
+- No account, no server of Orbital OS's own.
 
 Built with `dot-toolkit` and the `store` client of `dot-framework`. A system application:
 it comes with `dot-desktop` and updates with the system.

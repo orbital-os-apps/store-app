@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Dot
+// SPDX-FileCopyrightText: 2026 Orbital OS
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <cstdio>

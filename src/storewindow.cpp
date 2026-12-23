@@ -100,7 +100,7 @@ public:
         navigation->setLayoutHints({.fillWidth = true});
         sidebar->addStretch();
         footer = addLabel(sidebar, tr("No account needed. Applications come from Arch Linux and from their own "
-                                      "developers, chosen by Dot; they install, update and go away here. Dot "
+                                      "developers, chosen by Orbital OS; they install, update and go away here. Orbital OS "
                                       "itself updates in Settings."),
                           11.5, 400, secondaryText(), true);
         scroll = addChild<ScrollView>();
@@ -193,7 +193,7 @@ StoreWindow::StoreWindow()
             m_message.clear();
             break;
         case Apps::Result::WaitsForSystem:
-            m_message = tr("This needs a newer system first. Update Dot in Settings > Software Update, "
+            m_message = tr("This needs a newer system first. Update Orbital OS in Settings > Software Update, "
                            "then come back.");
             break;
         case Apps::Result::Failed:
@@ -389,7 +389,7 @@ void StoreWindow::rebuild()
     }
     case Page::Search:
         buildList(page, tr("Results"), catalog->search(m_page.argument),
-                  tr("No application matches. Only applications Dot has chosen are in the store."));
+                  tr("No application matches. Only applications Orbital OS has chosen are in the store."));
         break;
     case Page::Updates:
         buildUpdates(page);
@@ -419,7 +419,7 @@ void StoreWindow::buildDiscover(Column* page)
     Row* heading = page->addChild<Row>();
     heading->setLayoutHints({.fillWidth = true});
     addLabel(heading, tr("Discover"), 28, 700)->setLayoutHints({.fillWidth = true});
-    addLabel(heading, tr("Chosen by Dot"), 13, 400, secondaryText());
+    addLabel(heading, tr("Chosen by Orbital OS"), 13, 400, secondaryText());
 
     for (const dot::store::Featured& featured : catalog.featured()) {
         const App* app = catalog.find(featured.app);
@@ -481,7 +481,7 @@ void StoreWindow::buildUpdates(Column* page)
     auto* check = heading->addChild<Button>(m_apps.isLoading() ? tr("Checking…") : tr("Check Now"));
     check->setEnabled(!m_apps.isLoading() && !m_apps.isBusy());
     check->onClicked = [this] { later([this] { m_apps.load(true); rebuild(); }); };
-    addLabel(page, tr("Updates of the applications installed from the store. Dot itself updates in "
+    addLabel(page, tr("Updates of the applications installed from the store. Orbital OS itself updates in "
                       "Settings > Software Update."),
              13.5, 400, secondaryText(), true);
 
@@ -613,7 +613,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
             manage->onClicked = [this, package] { later([this, package] { m_apps.install(package); }); };
             m_actions.push_back({package, manage, nullptr, nullptr, false});
         } else {
-            addLabel(card, tr("Part of Dot. It updates with the system in Settings > Software Update."), 13.5, 400,
+            addLabel(card, tr("Part of Orbital OS. It updates with the system in Settings > Software Update."), 13.5, 400,
                      std::nullopt, true);
         }
     }
@@ -681,7 +681,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
         addLabel(info, name, 13.5, 400, secondaryText());
         addLabel(info, value, 13.5, 400, std::nullopt, true);
     };
-    fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Dot"))
+    fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Orbital OS"))
                                               : std::string(tr("Arch Linux")) + " (" + app.repo + ")");
     fact(tr("Package"), app.package);
     if (const dot::store::Presence* presence = m_apps.presenceOf(app.package))

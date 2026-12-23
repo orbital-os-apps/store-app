@@ -17,16 +17,16 @@ msgid "Search"
 msgstr "Cari"
 
 #: src/storewindow.cpp
-msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Dot; they install, update and go away here. Dot itself updates in Settings."
-msgstr "Tanpa akun. Aplikasi berasal dari Arch Linux dan dari pengembangnya sendiri, dipilih oleh Dot; dipasang, diperbarui, dan dihapus di sini. Dot sendiri diperbarui di Pengaturan."
+msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Orbital OS; they install, update and go away here. Orbital OS itself updates in Settings."
+msgstr "Tanpa akun. Aplikasi berasal dari Arch Linux dan dari pengembangnya sendiri, dipilih oleh Orbital OS; dipasang, diperbarui, dan dihapus di sini. Orbital OS sendiri diperbarui di Pengaturan."
 
 #: src/storewindow.cpp dot-store.desktop
 msgid "Store"
 msgstr "Store"
 
 #: src/storewindow.cpp
-msgid "This needs a newer system first. Update Dot in Settings > Software Update, then come back."
-msgstr "Ini membutuhkan sistem yang lebih baru. Perbarui Dot di Pengaturan > Pembaruan Perangkat Lunak, lalu kembali ke sini."
+msgid "This needs a newer system first. Update Orbital OS in Settings > Software Update, then come back."
+msgstr "Ini membutuhkan sistem yang lebih baru. Perbarui Orbital OS di Pengaturan > Pembaruan Perangkat Lunak, lalu kembali ke sini."
 
 #: src/storewindow.cpp
 msgid "It did not work."
@@ -73,8 +73,8 @@ msgid "Results"
 msgstr "Hasil"
 
 #: src/storewindow.cpp
-msgid "No application matches. Only applications Dot has chosen are in the store."
-msgstr "Tidak ada aplikasi yang cocok. Store hanya berisi aplikasi yang dipilih Dot."
+msgid "No application matches. Only applications Orbital OS has chosen are in the store."
+msgstr "Tidak ada aplikasi yang cocok. Store hanya berisi aplikasi yang dipilih Orbital OS."
 
 #: src/storewindow.cpp
 msgid "Not in the store"
@@ -85,8 +85,8 @@ msgid "This application is no longer in the catalogue."
 msgstr "Aplikasi ini tidak lagi ada di katalog."
 
 #: src/storewindow.cpp
-msgid "Chosen by Dot"
-msgstr "Dipilih oleh Dot"
+msgid "Chosen by Orbital OS"
+msgstr "Dipilih oleh Orbital OS"
 
 #: src/storewindow.cpp
 msgid "Details"
@@ -101,8 +101,8 @@ msgid "Check Now"
 msgstr "Periksa Sekarang"
 
 #: src/storewindow.cpp
-msgid "Updates of the applications installed from the store. Dot itself updates in Settings > Software Update."
-msgstr "Pembaruan aplikasi yang dipasang dari store. Dot sendiri diperbarui di Pengaturan > Pembaruan Perangkat Lunak."
+msgid "Updates of the applications installed from the store. Orbital OS itself updates in Settings > Software Update."
+msgstr "Pembaruan aplikasi yang dipasang dari store. Orbital OS sendiri diperbarui di Pengaturan > Pembaruan Perangkat Lunak."
 
 #: src/storewindow.cpp
 msgid "Looking for updates…"
@@ -153,8 +153,8 @@ msgid "Manage in Store"
 msgstr "Kelola di Store"
 
 #: src/storewindow.cpp
-msgid "Part of Dot. It updates with the system in Settings > Software Update."
-msgstr "Bagian dari Dot. Diperbarui bersama sistem di Pengaturan > Pembaruan Perangkat Lunak."
+msgid "Part of Orbital OS. It updates with the system in Settings > Software Update."
+msgstr "Bagian dari Orbital OS. Diperbarui bersama sistem di Pengaturan > Pembaruan Perangkat Lunak."
 
 #: src/storewindow.cpp
 msgid "About"
@@ -169,8 +169,8 @@ msgid "Source"
 msgstr "Sumber"
 
 #: src/storewindow.cpp
-msgid "Its developer, signed and checked by Dot"
-msgstr "Pengembangnya, ditandatangani dan diperiksa Dot"
+msgid "Its developer, signed and checked by Orbital OS"
+msgstr "Pengembangnya, ditandatangani dan diperiksa Orbital OS"
 
 #: src/storewindow.cpp
 msgid "Arch Linux"
