@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: orbital-store\n"
-"Report-Msgid-Bugs-To: https://github.com/orbitalos-apps\n"
+"Report-Msgid-Bugs-To: https://github.com/orbital-os-apps\n"
 "POT-Creation-Date: 2026-12-03 02:13+0000\n"
 "PO-Revision-Date: 2026-12-03 02:15+0000\n"
 "Last-Translator: Dot\n"
