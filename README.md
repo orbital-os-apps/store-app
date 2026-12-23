@@ -4,10 +4,10 @@ The store of the Orbital desktop (ADR 0010 of the Orbital documents): the applic
 chosen, installed, updated and removed one at a time, apart from the system, which updates
 in Settings > Software Update.
 
-- The catalogue comes from [dot-linux-apps/store](https://github.com/dot-linux-apps/store)
+- The catalogue comes from [orbitalos-apps/store](https://github.com/orbitalos-apps/store)
   (`catalog.json` and icons of its `catalog` release), cached in `~/.cache/orbital-store`.
 - Applications are pacman packages from Arch Linux and from Orbital's `orbital-apps` repository
-  ([dot-linux-apps/packages](https://github.com/dot-linux-apps/packages)).
+  ([orbitalos-apps/packages](https://github.com/orbitalos-apps/packages)).
 - Installing, updating and removing go through `orbital-update` (its `store-*` commands, with
   polkit); an update that needs a newer system waits for Software Update.
 - No account, no server of Orbital's own.
