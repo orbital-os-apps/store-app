@@ -2,7 +2,7 @@
 Version=1.0
 Name=Store
 Comment=Find and install applications
-Exec=dot-store
+Exec=orbital-store
 Icon=system-software-install
 Terminal=false
 Type=Application

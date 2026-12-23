@@ -23,7 +23,7 @@ int main(int argc, char** argv)
             return 0;
         }
         if (argument == "-v" || argument == "--version") {
-            std::printf("dot-store %s\n", STORE_VERSION);
+            std::printf("orbital-store %s\n", STORE_VERSION);
             return 0;
         }
         if (argument == "--app" && i + 1 < argc) {
@@ -35,8 +35,8 @@ int main(int argc, char** argv)
     }
 
     ui::Application application(argc, argv);
-    application.setApplicationId("dot-store");
-    i18n::setDomain("dot-store");
+    application.setApplicationId("orbital-store");
+    i18n::setDomain("orbital-store");
 
     ::store::StoreWindow window;
     if (!app.empty())

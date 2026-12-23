@@ -36,7 +36,7 @@ public:
     ~StoreWindow();
 
     orbital::ui::Window& window() { return m_window; }
-    // Opens an application's page once the catalogue is there (dot-store --app ID).
+    // Opens an application's page once the catalogue is there (orbital-store --app ID).
     void openAppWhenReady(const std::string& id);
 
 private:

@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-store\n"
+"Project-Id-Version: orbital-store\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-12-03 02:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Orbital; they install, update and go away here. Orbital itself updates in Settings."
 msgstr ""
 
-#: src/storewindow.cpp dot-store.desktop
+#: src/storewindow.cpp orbital-store.desktop
 msgid "Store"
 msgstr ""
 
@@ -236,10 +236,10 @@ msgstr ""
 msgid "This application has no window to open; it runs in a terminal."
 msgstr ""
 
-#: dot-store.desktop
+#: orbital-store.desktop
 msgid "Find and install applications"
 msgstr ""
 
-#: dot-store.desktop
+#: orbital-store.desktop
 msgid "Apps;Install;Software;Store;"
 msgstr ""

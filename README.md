@@ -5,27 +5,27 @@ chosen, installed, updated and removed one at a time, apart from the system, whi
 in Settings > Software Update.
 
 - The catalogue comes from [dot-linux-apps/store](https://github.com/dot-linux-apps/store)
-  (`catalog.json` and icons of its `catalog` release), cached in `~/.cache/dot-store`.
-- Applications are pacman packages from Arch Linux and from Orbital's `dot-apps` repository
+  (`catalog.json` and icons of its `catalog` release), cached in `~/.cache/orbital-store`.
+- Applications are pacman packages from Arch Linux and from Orbital's `orbital-apps` repository
   ([dot-linux-apps/packages](https://github.com/dot-linux-apps/packages)).
-- Installing, updating and removing go through `dot-update` (its `store-*` commands, with
+- Installing, updating and removing go through `orbital-update` (its `store-*` commands, with
   polkit); an update that needs a newer system waits for Software Update.
 - No account, no server of Orbital's own.
 
-Built with `dot-toolkit` and the `store` client of `dot-framework`. A system application:
-it comes with `dot-desktop` and updates with the system.
+Built with `orbital-toolkit` and the `store` client of `orbital-framework`. A system application:
+it comes with `orbital-desktop` and updates with the system.
 
 ## Build
 
 ```sh
 cmake -S . -B build -G Ninja
 cmake --build build
-./build/dot-store [--app ID]
+./build/orbital-store [--app ID]
 ```
 
 `build/tests/store-screenshot OUT.png [APP-ID]` renders the store without a compositor;
 `build/tests/store-scenario APP-ID PACKAGE OUT` installs and removes an application through
-the window (a test machine only: `DOT_UPDATE` must be allowed to change the system).
+the window (a test machine only: `ORBITAL_UPDATE` must be allowed to change the system).
 
 ## Licence
 

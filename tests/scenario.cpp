@@ -3,8 +3,8 @@
 //
 // Drives the store without a compositor through a real install and removal:
 //   store-scenario APP-ID PACKAGE OUT-PREFIX
-// DOT_UPDATE must name a dot-update that may change the system (a test machine), such as
-// a script running `sudo dot-update "$@"`. Writes OUT-PREFIX-installed.png.
+// ORBITAL_UPDATE must name a orbital-update that may change the system (a test machine), such as
+// a script running `sudo orbital-update "$@"`. Writes OUT-PREFIX-installed.png.
 
 #include <cstdio>
 #include <cstdlib>
@@ -29,7 +29,7 @@ int main(int argc, char** argv)
     }
     const std::string package = argv[2];
     ui::Application application(argc, argv, ui::Application::Platform::Headless);
-    i18n::setDomain("dot-store");
+    i18n::setDomain("orbital-store");
     ui::Theme::setCurrent(ui::Theme::light());
     ::store::StoreWindow window;
     window.window().setScale(1.5);

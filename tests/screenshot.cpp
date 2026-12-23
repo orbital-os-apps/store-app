@@ -3,8 +3,8 @@
 //
 // Renders the store without a compositor into a PNG, for documents and reviews:
 //   store-screenshot OUT.png [APP-ID] [WIDTH HEIGHT]
-// The catalogue comes from the network (or DOT_STORE_CATALOG_URL), the installed state
-// from dot-update (or DOT_UPDATE).
+// The catalogue comes from the network (or ORBITAL_STORE_CATALOG_URL), the installed state
+// from orbital-update (or ORBITAL_UPDATE).
 
 #include <cstdio>
 #include <cstdlib>
@@ -26,7 +26,7 @@ int main(int argc, char** argv)
         return 2;
     }
     ui::Application application(argc, argv, ui::Application::Platform::Headless);
-    i18n::setDomain("dot-store");
+    i18n::setDomain("orbital-store");
     const char* dark = std::getenv("STORE_DARK");
     ui::Theme::setCurrent(dark && *dark ? ui::Theme::dark() : ui::Theme::light());
     ::store::StoreWindow window;

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-store\n"
+"Project-Id-Version: orbital-store\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux-apps\n"
 "POT-Creation-Date: 2026-12-03 02:13+0000\n"
 "PO-Revision-Date: 2026-12-03 02:15+0000\n"
@@ -20,7 +20,7 @@ msgstr "Cari"
 msgid "No account needed. Applications come from Arch Linux and from their own developers, chosen by Orbital; they install, update and go away here. Orbital itself updates in Settings."
 msgstr "Tanpa akun. Aplikasi berasal dari Arch Linux dan dari pengembangnya sendiri, dipilih oleh Orbital; dipasang, diperbarui, dan dihapus di sini. Orbital sendiri diperbarui di Pengaturan."
 
-#: src/storewindow.cpp dot-store.desktop
+#: src/storewindow.cpp orbital-store.desktop
 msgid "Store"
 msgstr "Store"
 
@@ -236,10 +236,10 @@ msgstr "Memasang"
 msgid "This application has no window to open; it runs in a terminal."
 msgstr "Aplikasi ini tidak punya jendela; aplikasi ini berjalan di terminal."
 
-#: dot-store.desktop
+#: orbital-store.desktop
 msgid "Find and install applications"
 msgstr "Cari dan pasang aplikasi"
 
-#: dot-store.desktop
+#: orbital-store.desktop
 msgid "Apps;Install;Software;Store;"
 msgstr "Aplikasi;Pasang;Perangkat Lunak;Store;"

@@ -216,7 +216,7 @@ StoreWindow::StoreWindow()
     m_apps.load(false);
 }
 
-// The catalogue's packages are what the store asks dot-update about, so that an application
+// The catalogue's packages are what the store asks orbital-update about, so that an application
 // installed some other way shows as installed too.
 void StoreWindow::watchCatalogue()
 {
@@ -681,7 +681,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
         addLabel(info, name, 13.5, 400, secondaryText());
         addLabel(info, value, 13.5, 400, std::nullopt, true);
     };
-    fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Orbital"))
+    fact(tr("Source"), app.repo == "orbital-apps" ? std::string(tr("Its developer, signed and checked by Orbital"))
                                               : std::string(tr("Arch Linux")) + " (" + app.repo + ")");
     fact(tr("Package"), app.package);
     if (const orbital::store::Presence* presence = m_apps.presenceOf(app.package))
@@ -841,7 +841,7 @@ void StoreWindow::open(const App& app)
 
 void StoreWindow::openSoftwareUpdate()
 {
-    orbital::base::Process::startDetached("dot-settings", {"-m", "softwareupdate"});
+    orbital::base::Process::startDetached("orbital-settings", {"-m", "softwareupdate"});
 }
 
 } // namespace store
