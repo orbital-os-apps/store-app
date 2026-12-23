@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Orbital OS
+// SPDX-FileCopyrightText: 2026 Orbital
 // SPDX-License-Identifier: BSD-3-Clause
 
 #pragma once
@@ -12,7 +12,7 @@
 #include "dot/store/catalog.h"
 #include "ui/window.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Button;
 class Column;
 class Label;
@@ -20,22 +20,22 @@ class ProgressBar;
 class ScrollView;
 class SearchField;
 class View;
-} // namespace dot::ui
+} // namespace orbital::ui
 
 namespace store {
 
 class AppIcon;
 class PressableRow;
 
-// The Orbital OS Store (ADR 0010): the catalogue Orbital OS curates, and the applications installed
-// from it, which install, update and go away here. Orbital OS itself updates in Settings.
+// The Orbital Store (ADR 0010): the catalogue Orbital curates, and the applications installed
+// from it, which install, update and go away here. Orbital itself updates in Settings.
 class StoreWindow
 {
 public:
     StoreWindow();
     ~StoreWindow();
 
-    dot::ui::Window& window() { return m_window; }
+    orbital::ui::Window& window() { return m_window; }
     // Opens an application's page once the catalogue is there (dot-store --app ID).
     void openAppWhenReady(const std::string& id);
 
@@ -53,9 +53,9 @@ private:
     struct Action
     {
         std::string package;
-        dot::ui::Button* button = nullptr;
-        dot::ui::ProgressBar* progress = nullptr;
-        dot::ui::Label* status = nullptr;
+        orbital::ui::Button* button = nullptr;
+        orbital::ui::ProgressBar* progress = nullptr;
+        orbital::ui::Label* status = nullptr;
         // The main button follows the state (Get, Open, Update); another is only
         // disabled while a transaction runs.
         bool main = true;
@@ -72,28 +72,28 @@ private:
     void updateBadge();
     void watchCatalogue();
 
-    void buildDiscover(dot::ui::Column* page);
-    void buildList(dot::ui::Column* page, const std::string& title, const std::vector<const dot::store::App*>& apps,
+    void buildDiscover(orbital::ui::Column* page);
+    void buildList(orbital::ui::Column* page, const std::string& title, const std::vector<const orbital::store::App*>& apps,
                    const std::string& empty);
-    void buildUpdates(dot::ui::Column* page);
-    void buildInstalled(dot::ui::Column* page);
-    void buildApp(dot::ui::Column* page, const dot::store::App& app);
-    void buildMessage(dot::ui::Column* page, const std::string& title, const std::string& text);
+    void buildUpdates(orbital::ui::Column* page);
+    void buildInstalled(orbital::ui::Column* page);
+    void buildApp(orbital::ui::Column* page, const orbital::store::App& app);
+    void buildMessage(orbital::ui::Column* page, const std::string& title, const std::string& text);
 
-    void addAppRow(dot::ui::View* parent, const dot::store::App& app);
-    AppIcon* addIcon(dot::ui::View* parent, const dot::store::App& app, double size);
-    dot::ui::Button* addAction(dot::ui::View* parent, const dot::store::App& app);
-    void act(const dot::store::App& app);
-    void open(const dot::store::App& app);
+    void addAppRow(orbital::ui::View* parent, const orbital::store::App& app);
+    AppIcon* addIcon(orbital::ui::View* parent, const orbital::store::App& app, double size);
+    orbital::ui::Button* addAction(orbital::ui::View* parent, const orbital::store::App& app);
+    void act(const orbital::store::App& app);
+    void open(const orbital::store::App& app);
     void openSoftwareUpdate();
 
-    std::string text(const dot::store::Text& value) const;
-    const dot::store::App* appOfPackage(const std::string& package) const;
+    std::string text(const orbital::store::Text& value) const;
+    const orbital::store::App* appOfPackage(const std::string& package) const;
 
-    dot::ui::Window m_window;
+    orbital::ui::Window m_window;
     Root* m_root = nullptr;
-    dot::store::CatalogSource m_source;
-    dot::store::Apps m_apps;
+    orbital::store::CatalogSource m_source;
+    orbital::store::Apps m_apps;
     std::string m_language;
 
     Page m_page;
@@ -108,11 +108,11 @@ private:
     std::vector<Action> m_actions;
     std::map<std::string, std::vector<AppIcon*>> m_icons;
     std::vector<std::pair<Page, PressableRow*>> m_navigation;
-    dot::ui::Label* m_updatesBadge = nullptr;
+    orbital::ui::Label* m_updatesBadge = nullptr;
     // The application page waiting for its screenshot.
     std::string m_shotApp;
 
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };
 
 } // namespace store

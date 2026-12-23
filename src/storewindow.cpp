@@ -31,10 +31,10 @@
 #include "ui/window_header.h"
 #include "views.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
-using dot::store::App;
-using dot::store::Apps;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+using orbital::store::App;
+using orbital::store::Apps;
 
 namespace store {
 
@@ -49,7 +49,7 @@ static ColorRecipe secondaryText()
 // Runs after the current event: a button's callback may not destroy that button.
 static void later(std::function<void()> task)
 {
-    if (dot::base::EventLoop* loop = dot::base::EventLoop::current())
+    if (orbital::base::EventLoop* loop = orbital::base::EventLoop::current())
         loop->post(std::move(task));
     else
         task();
@@ -100,7 +100,7 @@ public:
         navigation->setLayoutHints({.fillWidth = true});
         sidebar->addStretch();
         footer = addLabel(sidebar, tr("No account needed. Applications come from Arch Linux and from their own "
-                                      "developers, chosen by Orbital OS; they install, update and go away here. Orbital OS "
+                                      "developers, chosen by Orbital; they install, update and go away here. Orbital "
                                       "itself updates in Settings."),
                           11.5, 400, secondaryText(), true);
         scroll = addChild<ScrollView>();
@@ -129,7 +129,7 @@ protected:
 };
 
 StoreWindow::StoreWindow()
-    : m_language(dot::base::DesktopEntry::displayLanguage())
+    : m_language(orbital::base::DesktopEntry::displayLanguage())
 {
     m_window.setTitle(tr("Store"));
     m_window.resize({1120, 760});
@@ -193,7 +193,7 @@ StoreWindow::StoreWindow()
             m_message.clear();
             break;
         case Apps::Result::WaitsForSystem:
-            m_message = tr("This needs a newer system first. Update Orbital OS in Settings > Software Update, "
+            m_message = tr("This needs a newer system first. Update Orbital in Settings > Software Update, "
                            "then come back.");
             break;
         case Apps::Result::Failed:
@@ -242,7 +242,7 @@ void StoreWindow::openAppWhenReady(const std::string& id)
         m_pendingApp = id;
 }
 
-std::string StoreWindow::text(const dot::store::Text& value) const
+std::string StoreWindow::text(const orbital::store::Text& value) const
 {
     return value.in(m_language);
 }
@@ -320,8 +320,8 @@ void StoreWindow::buildSidebar()
         return row;
     };
     entry({Page::Discover, {}}, tr("Discover"));
-    if (const dot::store::Catalog* catalog = m_source.catalog()) {
-        for (const dot::store::Category& category : catalog->categories()) {
+    if (const orbital::store::Catalog* catalog = m_source.catalog()) {
+        for (const orbital::store::Category& category : catalog->categories()) {
             PressableRow* row = entry({Page::Category, category.id}, text(category.name));
             addLabel(row, std::to_string(catalog->inCategory(category.id).size()), 12, 400, secondaryText());
         }
@@ -361,7 +361,7 @@ void StoreWindow::rebuild()
     page->setSpacing(22);
     m_root->scroll->setScrollPosition({0, 0});
 
-    const dot::store::Catalog* catalog = m_source.catalog();
+    const orbital::store::Catalog* catalog = m_source.catalog();
     if (!catalog) {
         if (m_source.isRefreshing() || m_source.error().empty()) {
             buildMessage(page, tr("Loading the store"), tr("The list of applications is being downloaded."));
@@ -379,7 +379,7 @@ void StoreWindow::rebuild()
         buildDiscover(page);
         break;
     case Page::Category: {
-        const dot::store::Category* found = nullptr;
+        const orbital::store::Category* found = nullptr;
         for (const auto& category : catalog->categories())
             if (category.id == m_page.argument)
                 found = &category;
@@ -389,7 +389,7 @@ void StoreWindow::rebuild()
     }
     case Page::Search:
         buildList(page, tr("Results"), catalog->search(m_page.argument),
-                  tr("No application matches. Only applications Orbital OS has chosen are in the store."));
+                  tr("No application matches. Only applications Orbital has chosen are in the store."));
         break;
     case Page::Updates:
         buildUpdates(page);
@@ -415,13 +415,13 @@ void StoreWindow::buildMessage(Column* page, const std::string& title, const std
 
 void StoreWindow::buildDiscover(Column* page)
 {
-    const dot::store::Catalog& catalog = *m_source.catalog();
+    const orbital::store::Catalog& catalog = *m_source.catalog();
     Row* heading = page->addChild<Row>();
     heading->setLayoutHints({.fillWidth = true});
     addLabel(heading, tr("Discover"), 28, 700)->setLayoutHints({.fillWidth = true});
-    addLabel(heading, tr("Chosen by Orbital OS"), 13, 400, secondaryText());
+    addLabel(heading, tr("Chosen by Orbital"), 13, 400, secondaryText());
 
-    for (const dot::store::Featured& featured : catalog.featured()) {
+    for (const orbital::store::Featured& featured : catalog.featured()) {
         const App* app = catalog.find(featured.app);
         auto* card = page->addChild<Card>(ColorRecipe(Color::rgb(0x1F3B7A)), 18);
         card->setLayoutHints({.fillWidth = true});
@@ -444,7 +444,7 @@ void StoreWindow::buildDiscover(Column* page)
         more->onClicked = [this, id] { later([this, id] { show({Page::App, id}); }); };
     }
 
-    for (const dot::store::Row& row : catalog.rows()) {
+    for (const orbital::store::Row& row : catalog.rows()) {
         addLabel(page, text(row.title), 19, 700);
         auto* grid = page->addChild<Grid>(2);
         grid->setColumnSpacing(28);
@@ -481,7 +481,7 @@ void StoreWindow::buildUpdates(Column* page)
     auto* check = heading->addChild<Button>(m_apps.isLoading() ? tr("Checking…") : tr("Check Now"));
     check->setEnabled(!m_apps.isLoading() && !m_apps.isBusy());
     check->onClicked = [this] { later([this] { m_apps.load(true); rebuild(); }); };
-    addLabel(page, tr("Updates of the applications installed from the store. Orbital OS itself updates in "
+    addLabel(page, tr("Updates of the applications installed from the store. Orbital itself updates in "
                       "Settings > Software Update."),
              13.5, 400, secondaryText(), true);
 
@@ -495,7 +495,7 @@ void StoreWindow::buildUpdates(Column* page)
         return;
     }
     bool waiting = false;
-    for (const dot::store::AppUpdate& update : m_apps.updates()) {
+    for (const orbital::store::AppUpdate& update : m_apps.updates()) {
         auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 12);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
@@ -534,7 +534,7 @@ void StoreWindow::buildInstalled(Column* page)
         addLabel(page, tr("Nothing installed from the store yet."), 15, 500);
         return;
     }
-    for (const dot::store::InstalledApp& installed : m_apps.installed()) {
+    for (const orbital::store::InstalledApp& installed : m_apps.installed()) {
         auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 12);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
@@ -597,13 +597,13 @@ void StoreWindow::buildApp(Column* page, const App& app)
         cancel->onClicked = [this] { m_apps.cancel(); };
     }
 
-    if (const dot::store::Presence* presence = m_apps.presenceOf(app.package);
-        presence && presence->origin != dot::store::Presence::Origin::Store) {
+    if (const orbital::store::Presence* presence = m_apps.presenceOf(app.package);
+        presence && presence->origin != orbital::store::Presence::Origin::Store) {
         auto* card = page->addChild<Card>(ColorRecipe(ColorId::Background), 10);
         card->setLayoutHints({.fillWidth = true});
         card->setMargins({16, 12, 16, 12});
         card->setSpacing(10);
-        if (presence->origin == dot::store::Presence::Origin::User) {
+        if (presence->origin == orbital::store::Presence::Origin::User) {
             addLabel(card, tr("Installed on this computer outside the store. Let the store manage it to "
                               "update and remove it here; nothing is downloaded again."),
                      13.5, 400, std::nullopt, true);
@@ -613,7 +613,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
             manage->onClicked = [this, package] { later([this, package] { m_apps.install(package); }); };
             m_actions.push_back({package, manage, nullptr, nullptr, false});
         } else {
-            addLabel(card, tr("Part of Orbital OS. It updates with the system in Settings > Software Update."), 13.5, 400,
+            addLabel(card, tr("Part of Orbital. It updates with the system in Settings > Software Update."), 13.5, 400,
                      std::nullopt, true);
         }
     }
@@ -642,7 +642,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
         if (path.empty()) {
             m_source.fetchScreenshot(app);
         } else {
-            const dot::store::Screenshot& shot = app.screenshots.front();
+            const orbital::store::Screenshot& shot = app.screenshots.front();
             auto* image = page->addChild<ImageView>(path);
             image->setFillMode(ImageView::FillMode::PreserveAspectFit);
             image->setSmooth(true);
@@ -658,7 +658,7 @@ void StoreWindow::buildApp(Column* page, const App& app)
     const auto& description = app.description(m_language);
     if (!description.empty()) {
         addLabel(page, tr("About"), 19, 700);
-        for (const dot::store::Block& block : description) {
+        for (const orbital::store::Block& block : description) {
             if (!block.paragraph.empty()) {
                 addLabel(page, block.paragraph, 14, 400, std::nullopt, true);
                 continue;
@@ -681,10 +681,10 @@ void StoreWindow::buildApp(Column* page, const App& app)
         addLabel(info, name, 13.5, 400, secondaryText());
         addLabel(info, value, 13.5, 400, std::nullopt, true);
     };
-    fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Orbital OS"))
+    fact(tr("Source"), app.repo == "dot-apps" ? std::string(tr("Its developer, signed and checked by Orbital"))
                                               : std::string(tr("Arch Linux")) + " (" + app.repo + ")");
     fact(tr("Package"), app.package);
-    if (const dot::store::Presence* presence = m_apps.presenceOf(app.package))
+    if (const orbital::store::Presence* presence = m_apps.presenceOf(app.package))
         fact(tr("Installed"), presence->version);
     if (const auto* update = m_apps.updateOf(app.package))
         fact(tr("Update"), update->version);
@@ -743,7 +743,7 @@ void StoreWindow::refreshActions()
 {
     for (const Action& action : m_actions) {
         const bool busyHere = m_apps.isBusy() && m_apps.busyPackage() == action.package;
-        const dot::store::AppUpdate* update = m_apps.updateOf(action.package);
+        const orbital::store::AppUpdate* update = m_apps.updateOf(action.package);
         std::string label;
         bool enabled = m_apps.isLoaded() && !m_apps.isBusy();
         if (busyHere) {
@@ -813,16 +813,16 @@ void StoreWindow::act(const App& app)
 
 void StoreWindow::open(const App& app)
 {
-    std::vector<std::string> directories{dot::base::paths::dataHome()};
-    for (const std::string& directory : dot::base::paths::dataDirectories())
+    std::vector<std::string> directories{orbital::base::paths::dataHome()};
+    for (const std::string& directory : orbital::base::paths::dataDirectories())
         directories.push_back(directory);
     const std::string id = app.desktopId.empty() ? app.package + ".desktop" : app.desktopId;
     for (const std::string& directory : directories) {
         const std::string path = directory + "/applications/" + id;
-        const std::optional<std::string> contents = dot::base::file::read(path);
+        const std::optional<std::string> contents = orbital::base::file::read(path);
         if (!contents)
             continue;
-        const std::optional<dot::base::DesktopEntry> entry = dot::base::DesktopEntry::parse(id, path, *contents);
+        const std::optional<orbital::base::DesktopEntry> entry = orbital::base::DesktopEntry::parse(id, path, *contents);
         if (!entry)
             continue;
         std::vector<std::string> command = entry->command();
@@ -830,7 +830,7 @@ void StoreWindow::open(const App& app)
             continue;
         const std::string program = command.front();
         command.erase(command.begin());
-        dot::base::Process::startDetached(program, command);
+        orbital::base::Process::startDetached(program, command);
         return;
     }
     m_messagePackage = app.package;
@@ -841,7 +841,7 @@ void StoreWindow::open(const App& app)
 
 void StoreWindow::openSoftwareUpdate()
 {
-    dot::base::Process::startDetached("dot-settings", {"-m", "softwareupdate"});
+    orbital::base::Process::startDetached("dot-settings", {"-m", "softwareupdate"});
 }
 
 } // namespace store

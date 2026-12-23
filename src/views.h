@@ -15,22 +15,22 @@
 namespace store {
 
 // A column with a rounded background.
-class Card : public dot::ui::Column
+class Card : public orbital::ui::Column
 {
 public:
-    explicit Card(dot::ui::ColorRecipe fill, double radius = 14);
-    void setFill(dot::ui::ColorRecipe fill);
+    explicit Card(orbital::ui::ColorRecipe fill, double radius = 14);
+    void setFill(orbital::ui::ColorRecipe fill);
 
 protected:
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
-    dot::ui::ColorRecipe m_fill;
+    orbital::ui::ColorRecipe m_fill;
     double m_radius;
 };
 
 // A row that is pressed as a whole: an application in a list, an entry of the sidebar.
-class PressableRow : public dot::ui::Row
+class PressableRow : public orbital::ui::Row
 {
 public:
     PressableRow();
@@ -41,11 +41,11 @@ public:
     bool acceptsPointer() const override { return true; }
 
 protected:
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
     void pointerEnter() override;
     void pointerLeave() override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
 
 private:
     bool m_selected = false;
@@ -55,25 +55,25 @@ private:
 
 // An application's icon: the catalogue's picture once it is fetched, else its initial on
 // a plain tile.
-class AppIcon : public dot::ui::View
+class AppIcon : public orbital::ui::View
 {
 public:
     AppIcon(double size, const std::string& name);
     void setPath(const std::string& path);
-    dot::ui::SizeF sizeHint() const override { return {m_size, m_size}; }
+    orbital::ui::SizeF sizeHint() const override { return {m_size, m_size}; }
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     double m_size;
-    dot::ui::ImageView* m_image;
-    dot::ui::Label* m_letter;
+    orbital::ui::ImageView* m_image;
+    orbital::ui::Label* m_letter;
     bool m_hasImage = false;
 };
 
-dot::ui::Label* addLabel(dot::ui::View* parent, const std::string& text, double size, int weight = 400,
-                         std::optional<dot::ui::ColorRecipe> color = std::nullopt, bool wrap = false);
+orbital::ui::Label* addLabel(orbital::ui::View* parent, const std::string& text, double size, int weight = 400,
+                         std::optional<orbital::ui::ColorRecipe> color = std::nullopt, bool wrap = false);
 
 } // namespace store

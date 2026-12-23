@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Orbital OS
+// SPDX-FileCopyrightText: 2026 Orbital
 // SPDX-License-Identifier: BSD-3-Clause
 
 #include <cstdio>
@@ -8,7 +8,7 @@
 #include "storewindow.h"
 #include "ui/application.h"
 
-using namespace dot;
+using namespace orbital;
 
 int main(int argc, char** argv)
 {

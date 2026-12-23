@@ -17,7 +17,7 @@
 #include "ui/theme.h"
 #include "ui/test_driver.h"
 
-using namespace dot;
+using namespace orbital;
 
 int main(int argc, char** argv)
 {
